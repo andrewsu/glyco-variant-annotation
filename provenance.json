@@ -1,0 +1,64 @@
+{
+  "recipe": "interpret-glycosylation-altering-variants",
+  "recipe_commit": "4065cec5567366493b27271e7fd743ae4710f650",
+  "run_date": "2026-07-17T05:35:37.579531+00:00",
+  "model_id": "claude-opus-4-8[1m]",
+  "input_file": "variants_in.csv",
+  "input_sha256": "dba4b53a2291b7a900708b3b735d8dcb5687d71c7229cef88d0dc925eb39bf38",
+  "glygen": {
+    "release_version": "2.11.1",
+    "mcp_endpoint": "https://mcp.glygen.org/mcp",
+    "rest_api": "https://api.glygen.org",
+    "release_source": "GlyGen MCP get_release_info (data component)"
+  },
+  "biomcp": {
+    "version": "biomcp 0.8.25 (git a6694289, build 2026-07-08T18:13:32-04:00)",
+    "join_command": "biomcp get variant \"<GENE> p.<change>\" all --json",
+    "federated_sources": [
+      "MyVariant.info -> ClinVar",
+      "AlphaMissense"
+    ]
+  },
+  "snapshots": {
+    "clinvar_alphamissense_snapshot_date": "2026-07-16",
+    "glygen_snapshot_dir": "glygen_snapshot",
+    "biomcp_snapshot_dir": "biomcp_snapshot"
+  },
+  "proteins": {
+    "P01008": {
+      "canonical_ac": "P01008-1",
+      "length": 464,
+      "signal_peptide_len": 32,
+      "n_glycosites": [
+        128,
+        167,
+        176,
+        187,
+        224,
+        460
+      ],
+      "o_glycosites": [
+        3,
+        418
+      ]
+    },
+    "P38484": {
+      "canonical_ac": "P38484-1",
+      "length": 337,
+      "signal_peptide_len": 21,
+      "n_glycosites": [
+        56,
+        85,
+        110,
+        137,
+        219,
+        231
+      ],
+      "o_glycosites": [
+        139
+      ]
+    }
+  },
+  "classification_rule": "N-X-S/T sequon, X != Pro; LOG = mutation removes a residue in a KNOWN GlyGen glycosite/sequon; GOG = mutation creates a new N-X-S/T sequon within the +-2 window; unmapped = reference residue cannot be reconciled to the canonical frame (refused).",
+  "output": "glyco_candidates.csv"
+}

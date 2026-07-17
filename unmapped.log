@@ -1,0 +1,2 @@
+# variants refused (frame could not be reconciled)
+P01008	SERPINC1	R220C	reference residue R220 does not match canonical residue K220; no frame reconciles it

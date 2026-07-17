@@ -1,0 +1,13 @@
+# glyco_variants.py + emit_bco.py — pinned environment
+# (recipe: interpret-glycosylation-altering-variants, commit 4065cec)
+#
+# Python stdlib only for the driver (csv, json, urllib, subprocess) — no pip
+# deps required for classification. The pins below cover the annotation join,
+# BCO validation, and the MCP client used interactively.
+jsonschema==4.10.3          # IEEE-2791 BioCompute Object validation
+requests==2.32.3            # (optional) REST convenience; stdlib urllib used by default
+#
+# External CLIs / services (not pip-installable — recorded for provenance):
+#   biomcp        0.8.25  (Rust CLI; `biomcp mcp` stdio server)  https://github.com/genomoncology/biomcp
+#   GlyGen MCP    release 2.11.1 @ https://mcp.glygen.org/mcp  (Beta — pin release)
+#   GlyGen REST   https://api.glygen.org  (stable surface wrapped by the MCP)
